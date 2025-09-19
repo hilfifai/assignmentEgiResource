@@ -1,0 +1,4 @@
+untuk load balancer sepengalaman yang saya dan tim sebelumnya buat(PT DIGITAL TEKNODATA), arsitektur server yang di bangun harus di bagi dalam beberapa server/vm
+seperti dalam kasus server ecomerce ini, maka harus di buat 1 server utama, kemudian sediakan 1-2 server pengganti jika server utama mengalami over load,
+dan ini untuk mengatur operasional server  siapkan server load balancer untuk membagi server hit
+dengan catatan, untuk mengoptimalkan server utama, setiap layanan dari transaksi end user harus dipisahkan. sehingga tedapata server service tertentu(contoh login server service dan lainnya) dan server utama

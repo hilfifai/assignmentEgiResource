@@ -1,0 +1,4 @@
+untuk sesion state, pengalaman saya saat buat  v2.moesneeds.id saya pernah menggunakan indexedDB jadi session di simpan di indexedDB sehingga untuk SPA seperti e commerce itu memudahkan dalam hal akses, dan pengecekan setiap transaksi yang mengharuskan login required menjadi tanpa hit endpoint ke server tapi lebih cek di indexedDB pada sisi client
+CATATAN: indexedDB bisa di akses oleh user sehingga data sensitif sangatlah riskan, sehingga untuk data sensitif seperti ID, harus di enskripsi terlebih dahulu
+
+dan hal lain seperti contoh untuk penggunaan token jika habis, maka bisa cek sesuai dengan field seperti contoh : last token date expired, maka jika melebihi bisa hit refresh token kembali

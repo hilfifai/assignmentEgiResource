@@ -1,0 +1,31 @@
+Masalah 1: 
+    Render seluruh 1000 item sekaligus tanpa pagination dan mengandalkan show/hide
+Solusi:
+    Gunakan teknologi, dimana 1000 item bisa push and delete sehingga semua yang tidak tampil oleh user, 
+    jadi Hanya render apa yang user lihat, bukan semua yang ada di state.
+
+Masalah 2 :
+    Setiap perubahan state memicu re-render seluruh komponen 
+    sehingga Virtual DOM diffing yang berat dan computations berulang
+Solusi:
+    re computate ketika depedenciesnya berubah saja  
+    dan hanya re render item terpilih dengan pagination (hanya 20 awal, kemudian selebihnya bisa di rencer kembali) 
+    sehingga data yang di render hanya setiap 10-20/ jumlah item yang di tentukan  
+
+Masalah 3 :
+    Tidak menggunakan optimasi React yang tersedia (memoization, keys)
+Solusi :
+    buat filter menggunakan memoization seperti 
+    const filteredItems = useMemo(() => {
+        return items.filter(item => 
+            item.name.includes(filterText)
+        );
+    }, [items, filterText]);
+
+Masalah 4 :
+    Render 1000+ elemen DOM secara bersamaan menyebabkan:
+        Ukuran DOM tree yang sangat besar
+        Konsumsi memory berlebihan
+        Proses layout dan paint yang lambat
+Solusi:
+    Gabungkan solusi 1-3

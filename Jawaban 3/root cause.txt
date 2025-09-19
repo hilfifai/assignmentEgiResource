@@ -1,0 +1,26 @@
+5 Whys Analysis
+
+Why 1: Mengapa performa rendah saat scroll/filter?
+    Karena terjadi re-render berulang pada seluruh daftar
+
+Why 2: Mengapa re-render terjadi pada seluruh daftar?
+    Karena semua 1000 item dirender sekaligus tanpa pagination
+
+Why 3: Mengapa 1000 item dirender sekaligus?
+    Karena tidak ada pagination dan UI mengandalkan show/hide
+
+Why 4: Mengapa tidak ada pagination dan mengandalkan show/hide?
+    Karena desain awal tidak mempertimbangkan skala data besar
+
+Why 5: Mengapa teknik render saat filter tidak optimal?
+    Karena implementasi filter menyebabkan re-render komplete tanpa memoization
+
+Root Cause:
+    1. Render seluruh 1000 item sekaligus tanpa pagination dan mengandalkan show/hide
+    2. Setiap perubahan state memicu re-render seluruh komponen sehingga Virtual DOM diffing yang berat dan computations berulang
+    3. Tidak menggunakan optimasi React yang tersedia (memoization, keys)
+    4. Render 1000+ elemen DOM secara bersamaan menyebabkan:
+        Ukuran DOM tree yang sangat besar
+        Konsumsi memory berlebihan
+        Proses layout dan paint yang lambat
+

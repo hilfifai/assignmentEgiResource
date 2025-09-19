@@ -1,0 +1,13 @@
+ada beberapa arsitektur yang pernah saya pelajari 
+1. menggunakan redis
+2. menggunakan directus
+3. menggunakan hit cache json
+4. kombinasi antara json dan indexedDB
+
+penggunaannya tergantung terhadap server yang di pakai, dalam hal ini, untuk shared hosting bisa menggunakan arsitektur 3 dan 4, 
+dan untuk seperti vps atau support dengan linux base bisa menggunakan redis dan directus
+
+untuk ecomerce system, bisa di buat microservice arsitektur seperti
+- redis untuk caching dan queue
+- directus untuk store data seperti product dan data order
+dan selebihnya bisa gunakan Prometheus & Grafana untuk mentoring dan visualisasi
